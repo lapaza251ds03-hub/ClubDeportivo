@@ -94,18 +94,27 @@ public class LoginActivity extends AppCompatActivity {
         if (!ok) return;
 
         ocultarTeclado();
-        // TODO Guía 2 (paso 7): autentique en segundo plano y reaccione al resultado.
-        //  1. cargando(true);
-        //  2. AppExecutors.ejecutar(this,
-        //         () -> usuarioDao.autenticar(email, clave),      // se ejecuta en un hilo de fondo
-        //         r -> { ... },                                     // resultado, en el hilo principal
-        //         e -> { ... });                                    // si ocurrió una excepción
-        //  3. En el resultado: cargando(false) y un switch (r.resultado):
-        //       OK                -> alIngresar(r.usuario);
-        //       CUENTA_INACTIVA   -> mostrarError(getString(R.string.error_cuenta_inactiva));
-        //       default           -> mostrarError(getString(R.string.error_credenciales));
-        //  4. En el error: cargando(false) y mostrarError(getString(R.string.error_generico));
-        mostrarError("Pendiente: Guía 2, paso 7 (LoginActivity.ingresar)");
+        cargando(true);
+        AppExecutors.ejecutar(this,
+                () -> usuarioDao.autenticar(email, clave),
+                r -> {
+                    cargando(false);
+                    switch (r.resultado) {
+                        case OK:
+                            alIngresar(r.usuario);
+                            break;
+                        case CUENTA_INACTIVA:
+                            mostrarError(getString(R.string.error_cuenta_inactiva));
+                            break;
+                        default:
+                            mostrarError(getString(R.string.error_credenciales));
+                            break;
+                    }
+                },
+                e -> {
+                    cargando(false);
+                    mostrarError(getString(R.string.error_generico));
+                });
     }
 
     private void alIngresar(Usuario u) {

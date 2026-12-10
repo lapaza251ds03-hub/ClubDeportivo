@@ -56,6 +56,7 @@ public class UsuarioDao {
         return new Autenticacion(ResultadoLogin.OK, u);
     }
 
+
     /** Verifica la clave actual y guarda la nueva; quita la obligación de cambiarla. */
     public boolean cambiarClave(long usuarioId, String claveActual, String claveNueva) {
         Usuario u = obtener(usuarioId);
