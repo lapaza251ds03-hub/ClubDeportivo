@@ -210,11 +210,15 @@ public class FormularioPersonaFragment extends Fragment {
         b.btnGuardar.setEnabled(false);
 
         AppExecutors.<Long>ejecutar(this, () -> {
-            // TODO Guía 3 (paso 7): guarde la persona y devuelva su id (este bloque corre en segundo plano).
-            //  1. Si dao.existeDni(p.dni, p.id) -> devuelva -1L (la pantalla mostrará "DNI repetido").
-            //  2. Si p.id == 0 es una persona nueva -> devuelva dao.insertar(p).
-            //  3. Si no, es una edición -> dao.actualizar(p) y devuelva p.id.
-            throw new UnsupportedOperationException("Pendiente: Guía 3, paso 7 (FormularioPersonaFragment.guardar)");
+            if (dao.existeDni(p.dni, p.id)) {
+                return -1L;
+            }
+            if (p.id == 0) {
+                return dao.insertar(p);
+            } else {
+                dao.actualizar(p);
+                return p.id;
+            }
         }, id -> {
             b.btnGuardar.setEnabled(true);
             if (id == -1L) {
