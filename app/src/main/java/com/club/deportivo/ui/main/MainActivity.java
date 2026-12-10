@@ -65,20 +65,25 @@ public class MainActivity extends AppCompatActivity {
 
         NavGraph grafo = nav.getNavInflater().inflate(R.navigation.nav_graph);
 
-        // TODO Guía 4 (paso 7): adapte la navegación al rol de la sesión (sesion.esJugador(), sesion.esAdmin()).
-        //  1. JUGADOR: su pantalla inicial es su perfil -> grafo.setStartDestination(R.id.nav_perfil);
-        //     y no usa barra inferior -> b.bottomNav.setVisibility(View.GONE) y termine con return
-        //     (después de nav.setGraph(grafo)).
-        //  2. DELEGADO: use el menú R.menu.menu_bottom_delegado (no tiene la pestaña Usuarios).
-        //  3. Todos: oculte la barra inferior en detalle y formularios:
-        //     nav.addOnDestinationChangedListener((controller, destino, args) ->
-        //         b.bottomNav.setVisibility(DESTINOS_RAIZ.contains(destino.getId()) ? View.VISIBLE : View.GONE));
-        //  Versión actual (provisional): todos los roles ven el menú del administrador.
+        if (sesion.esJugador()) {
+            grafo.setStartDestination(R.id.nav_perfil);
+            nav.setGraph(grafo);
+            b.bottomNav.setVisibility(View.GONE);
+            return;
+        }
+
         nav.setGraph(grafo);
 
         b.bottomNav.getMenu().clear();
-        b.bottomNav.inflateMenu(R.menu.menu_bottom_admin);
+        if (sesion.esAdmin()) {
+            b.bottomNav.inflateMenu(R.menu.menu_bottom_admin);
+        } else {
+            b.bottomNav.inflateMenu(R.menu.menu_bottom_delegado);
+        }
         NavigationUI.setupWithNavController(b.bottomNav, nav);
+
+        nav.addOnDestinationChangedListener((controller, destino, args) ->
+                b.bottomNav.setVisibility(DESTINOS_RAIZ.contains(destino.getId()) ? View.VISIBLE : View.GONE));
     }
 
     /**
