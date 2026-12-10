@@ -1,29 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- IDENTIDAD PROVISIONAL: reemplazar por los colores oficiales del club.
-     Se agregaron los colores "container" y "surface variant": sin ellos Material 3 usa su
-     paleta morada por defecto en el FAB, los botones tonales, los chips y la barra inferior. -->
+<!-- Paleta Vibrant Pitch Pulse (Dark Sports Theme) -->
 <resources>
-    <color name="club_primary">#0B3D91</color>
-    <color name="club_on_primary">#FFFFFF</color>
-    <color name="club_primary_container">#D9E2FF</color>
-    <color name="club_on_primary_container">#001A43</color>
+    <color name="club_primary">#B6FF3B</color>
+    <color name="club_on_primary">#0B1220</color>
+    <color name="club_primary_container">#23380B</color>
+    <color name="club_on_primary_container">#D8FF85</color>
 
-    <color name="club_secondary">#F2A900</color>
-    <color name="club_on_secondary">#1A1A1A</color>
-    <color name="club_secondary_container">#FFE08A</color>
-    <color name="club_on_secondary_container">#261A00</color>
+    <color name="club_secondary">#FF7A1A</color>
+    <color name="club_on_secondary">#0B1220</color>
+    <color name="club_secondary_container">#3D1B05</color>
+    <color name="club_on_secondary_container">#FFD3B3</color>
 
-    <color name="club_surface">#FFFFFF</color>
-    <color name="club_background">#F7F8FA</color>
-    <color name="club_on_surface">#1A1C1E</color>
-    <color name="club_surface_variant">#E1E2EC</color>
-    <color name="club_on_surface_variant">#555B66</color>
-    <color name="club_surface_container">#EEF0F5</color>
-    <color name="club_outline">#8A919C</color>
-    <color name="club_outline_variant">#C5C6D0</color>
+    <color name="club_tertiary">#29B6F6</color>
+    <color name="club_on_tertiary">#0B1220</color>
+    <color name="club_tertiary_container">#0A2B3A</color>
+    <color name="club_on_tertiary_container">#B3E5FC</color>
 
-    <color name="club_error">#B3261E</color>
-    <color name="club_on_error">#FFFFFF</color>
-    <color name="club_error_container">#F9DEDC</color>
-    <color name="club_on_error_container">#410E0B</color>
+    <color name="club_background">#0B1220</color>
+    <color name="club_surface">#121B2D</color>
+    <color name="club_on_surface">#F0F4F8</color>
+    <color name="club_surface_variant">#1C293E</color>
+    <color name="club_on_surface_variant">#94A3B8</color>
+    <color name="club_surface_container">#162338</color>
+    <color name="club_outline">#334155</color>
+    <color name="club_outline_variant">#1E293B</color>
+
+    <color name="club_error">#FF5252</color>
+    <color name="club_on_error">#0B1220</color>
+    <color name="club_error_container">#3B1212</color>
+    <color name="club_on_error_container">#FFD1D1</color>
 </resources>
